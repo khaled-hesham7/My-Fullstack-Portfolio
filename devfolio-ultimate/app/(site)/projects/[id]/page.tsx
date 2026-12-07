@@ -1,4 +1,4 @@
-import { getApiBaseUrl } from "@/lib/utils";
+import { getApiBaseUrl, resolveImageUrl } from "@/lib/utils";
 import ProjectDetailClient from "./ProjectDetailClient";
 import { notFound } from "next/navigation";
 
@@ -16,13 +16,23 @@ export async function generateMetadata({ params }: Props) {
     if (!res.ok) return { title: "Project Not Found" };
     const payload = await res.json();
     const p = payload.data;
+    const ogImage = resolveImageUrl(
+      p.image_url,
+      "https://khaled-the-forge.vercel.app/og-image.jpg"
+    );
     return {
       title: `${p.title} | Projects | Khaled Hesham`,
       description: p.description?.slice(0, 160) || "Project details",
       openGraph: {
         title: p.title,
         description: p.description?.slice(0, 160),
-        images: p.image_url ? [{ url: p.image_url }] : [],
+        images: [{ url: ogImage, width: 1200, height: 630, alt: p.title }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: p.title,
+        description: p.description?.slice(0, 160),
+        images: [ogImage],
       },
     };
   } catch {

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description:
       "Hi, I'm Khaled, a Backend Developer and Social Work student. Explore my projects and articles on PHP, Laravel, and more.",
     url: "https://khaled-the-forge.vercel.app/",
-    images: ["khalid.jpeg"],
+    images: ["/og-image.jpg"],
     siteName: "the Forge",
     type: "website",
   },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: "Khaled Hesham | Backend Developer | The Forge",
     description:
       "Hi, I'm Khaled, a Backend Developer and Social Work student. Explore my projects and articles on PHP, Laravel, and more.",
-    images: ["khalid.jpeg"],
+    images: ["/og-image.jpg"],
   },
   icons: {
     icon: "/favicon.svg",

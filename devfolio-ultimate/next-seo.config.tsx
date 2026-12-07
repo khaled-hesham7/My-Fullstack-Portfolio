@@ -13,10 +13,10 @@ const config: DefaultSeoProps = {
     siteName: "Devfolio",
     images: [
       {
-        url: "https://khaled-the-forge.vercel.app/og-image.png",
+        url: "https://khaled-the-forge.vercel.app/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Devfolio",
+        alt: "Khaled Hesham | The Forge",
       },
     ],
   },

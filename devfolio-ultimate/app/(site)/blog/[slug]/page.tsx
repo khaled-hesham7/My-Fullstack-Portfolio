@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { generateSEO } from "@/utils/seo";
-import { getApiBaseUrl } from "@/lib/utils";
+import { getApiBaseUrl, resolveImageUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 import SingleBlogClient from "./SingleBlogClient";
 
@@ -80,10 +80,15 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
   if (!blogPost) notFound();
 
   const url = `https://khaled-the-forge.vercel.app/blog/${slug}`;
+  const ogImage = resolveImageUrl(
+    blogPost.feature_image,
+    "https://khaled-the-forge.vercel.app/og-image.jpg"
+  );
   return generateSEO({
     title: `${blogPost.title} | Khaled Hesham | The Forge`,
     description: blogPost.excerpt,
     url,
+    image: ogImage,
     type: "article",
   });
 }

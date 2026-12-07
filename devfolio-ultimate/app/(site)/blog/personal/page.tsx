@@ -7,7 +7,7 @@ const personalPageUrl = "https://khaled-the-forge.vercel.app/blog/personal";
 const personalPageTitle = "Personal Notes & Reflections | Khaled Hesham";
 const personalPageDescription =
   "Personal journey, life thoughts, learnings, and experiences beyond code by Khaled Hesham.";
-const personalPageImage = "https://khaled-the-forge.vercel.app/khalid.jpeg";
+const personalPageImage = "https://khaled-the-forge.vercel.app/og-image.jpg";
 
 export const metadata = generateSEO({
   title: personalPageTitle,

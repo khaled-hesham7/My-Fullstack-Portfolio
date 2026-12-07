@@ -7,7 +7,7 @@ const blogPageUrl = "https://khaled-the-forge.vercel.app/blog";
 const blogPageTitle = "Blog Posts | Khaled Hesham | The Forge";
 const blogPageDescription =
   "Read the latest blog posts about web development, React, Next.js, and software engineering tips.";
-const blogPageImage = "https://khaled-the-forge.vercel.app/khalid.jpeg";
+const blogPageImage = "https://khaled-the-forge.vercel.app/og-image.jpg";
 
 export const metadata = generateSEO({
   title: blogPageTitle,

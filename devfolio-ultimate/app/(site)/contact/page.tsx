@@ -7,7 +7,7 @@ const contactPageTitle =
   "Contact | Khaled Hesham | Backend Developer | The Forge";
 const contactPageDescription =
   "Get in touch with Khaled Hesham for collaborations, projects, or inquiries. Let's build something great together!";
-const contactPageImage = "https://khaled-the-forge.vercel.app/khalid.jpeg";
+const contactPageImage = "https://khaled-the-forge.vercel.app/og-image.jpg";
 
 export const metadata = generateSEO({
   title: contactPageTitle,

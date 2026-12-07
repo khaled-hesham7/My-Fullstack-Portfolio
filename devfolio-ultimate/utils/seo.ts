@@ -17,11 +17,11 @@ export function generateSEO({
   title,
   description,
   url,
-  image = "https://khaled-the-forge.vercel.app/elmohammadi.jpg",
+  image = "https://khaled-the-forge.vercel.app/og-image.jpg",
   keywords,
   siteName = "Khaled Hesham | The Forge",
   type = "website",
-  twitterHandle = "@elmohamadidev",
+  twitterHandle = "@Heshamdev",
   robots = "index, follow",
 }: SEOProps): Metadata {
   return {
@@ -35,7 +35,7 @@ export function generateSEO({
       url,
       type, 
       siteName,
-      images: image ? [{ url: image }] : [],
+      images: image ? [{ url: image, width: 1200, height: 630, alt: title }] : [],
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",
