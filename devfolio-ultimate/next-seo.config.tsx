@@ -5,15 +5,15 @@ const config: DefaultSeoProps = {
   title: "Devfolio | Portfolio Website",
   description:
     "Devfolio is a portfolio website for developers to showcase their projects and skills.",
-  canonical: "https://khaled-the-forge.vercel.app/",
+  canonical: "https://khaled-seif-elnasr.vercel.app/",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://khaled-the-forge.vercel.app/",
-    siteName: "Devfolio",
+    url: "https://khaled-seif-elnasr.vercel.app/",
+    siteName: "Khaled Hesham | The Forge",
     images: [
       {
-        url: "https://khaled-the-forge.vercel.app/og-image.jpg",
+        url: "https://khaled-seif-elnasr.vercel.app/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Khaled Hesham | The Forge",

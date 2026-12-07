@@ -1,14 +1,14 @@
 // app/about/page.tsx
-import { generateSEO } from "@/utils/seo";
+import { generateSEO, siteUrl, DEFAULT_OG_IMAGE } from "@/utils/seo";
 import { getApiBaseUrl } from "@/lib/utils";
 import AboutClient from "./AboutClientPage";
 
-const aboutPageUrl = "https://khaled-the-forge.vercel.app/about";
+const aboutPageUrl = siteUrl("/about");
 const aboutPageTitle =
   "About Khaled Hesham | Backend Developer | The Forge";
 const aboutPageDescription =
   "Learn more about Khaled Hesham, a Backend Developer and Computer Science student. View my skills, experience, and academic background.";
-const aboutPageImage = "https://khaled-the-forge.vercel.app/og-image.jpg";
+const aboutPageImage = DEFAULT_OG_IMAGE;
 
 export const metadata = generateSEO({
   title: aboutPageTitle,

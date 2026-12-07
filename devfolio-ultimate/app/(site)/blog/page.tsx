@@ -1,13 +1,13 @@
 import React from "react";
 import BlogsClientPage from "./BlogsClientPage";
-import { generateSEO } from "@/utils/seo";
+import { generateSEO, siteUrl, DEFAULT_OG_IMAGE } from "@/utils/seo";
 import { getApiBaseUrl } from "@/lib/utils";
 
-const blogPageUrl = "https://khaled-the-forge.vercel.app/blog";
+const blogPageUrl = siteUrl("/blog");
 const blogPageTitle = "Blog Posts | Khaled Hesham | The Forge";
 const blogPageDescription =
   "Read the latest blog posts about web development, React, Next.js, and software engineering tips.";
-const blogPageImage = "https://khaled-the-forge.vercel.app/og-image.jpg";
+const blogPageImage = DEFAULT_OG_IMAGE;
 
 export const metadata = generateSEO({
   title: blogPageTitle,

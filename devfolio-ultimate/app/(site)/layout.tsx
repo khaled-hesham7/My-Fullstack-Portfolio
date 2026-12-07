@@ -4,6 +4,35 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import MouseGlow from "./components/MouseGlow";
 import ScatteredBackdrop from "./components/ScatteredBackdrop";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/utils/seo";
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "Khaled Hesham | The Forge",
+      description:
+        "Portfolio, projects, and technical articles of Khaled Hesham, Backend Developer specializing in PHP & Laravel.",
+      inLanguage: "en",
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Khaled Hesham",
+      url: `${SITE_URL}/`,
+      image: DEFAULT_OG_IMAGE,
+      jobTitle: "Backend Developer & Software Engineer",
+      sameAs: [
+        "https://github.com/khaled-hesham7",
+        "https://www.linkedin.com/in/khaled-hesham-031a08233/",
+        "https://twitter.com/Heshamdev",
+      ],
+    },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -12,6 +41,10 @@ export default function RootLayout({
 }) {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+      />
       <MouseGlow />
       <ScatteredBackdrop />
       <Navbar />

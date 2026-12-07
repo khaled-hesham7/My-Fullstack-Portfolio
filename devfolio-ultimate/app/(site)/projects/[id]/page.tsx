@@ -1,4 +1,5 @@
 import { getApiBaseUrl, resolveImageUrl } from "@/lib/utils";
+import { siteUrl, DEFAULT_OG_IMAGE, SITE_URL } from "@/utils/seo";
 import ProjectDetailClient from "./ProjectDetailClient";
 import { notFound } from "next/navigation";
 
@@ -16,16 +17,17 @@ export async function generateMetadata({ params }: Props) {
     if (!res.ok) return { title: "Project Not Found" };
     const payload = await res.json();
     const p = payload.data;
-    const ogImage = resolveImageUrl(
-      p.image_url,
-      "https://khaled-the-forge.vercel.app/og-image.jpg"
-    );
+    const url = siteUrl(`/projects/${id}`);
+    const ogImage = resolveImageUrl(p.image_url, DEFAULT_OG_IMAGE);
     return {
       title: `${p.title} | Projects | Khaled Hesham`,
       description: p.description?.slice(0, 160) || "Project details",
+      alternates: { canonical: url },
       openGraph: {
         title: p.title,
         description: p.description?.slice(0, 160),
+        url,
+        type: "website",
         images: [{ url: ogImage, width: 1200, height: 630, alt: p.title }],
       },
       twitter: {
@@ -57,5 +59,29 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   if (!project) notFound();
 
-  return <ProjectDetailClient project={project} />;
+  const url = siteUrl(`/projects/${id}`);
+  const ogImage = resolveImageUrl(project.image_url, DEFAULT_OG_IMAGE);
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.description,
+    image: ogImage,
+    url,
+    author: {
+      "@type": "Person",
+      name: "Khaled Hesham",
+      url: `${SITE_URL}/`,
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
+      <ProjectDetailClient project={project} />
+    </>
+  );
 }

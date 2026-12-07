@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { generateSEO } from "@/utils/seo";
+import { generateSEO, siteUrl, DEFAULT_OG_IMAGE, SITE_URL } from "@/utils/seo";
 import { getApiBaseUrl, resolveImageUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 import SingleBlogClient from "./SingleBlogClient";
@@ -79,11 +79,8 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
   const blogPost = await fetchBlogPost(slug);
   if (!blogPost) notFound();
 
-  const url = `https://khaled-the-forge.vercel.app/blog/${slug}`;
-  const ogImage = resolveImageUrl(
-    blogPost.feature_image,
-    "https://khaled-the-forge.vercel.app/og-image.jpg"
-  );
+  const url = siteUrl(`/blog/${slug}`);
+  const ogImage = resolveImageUrl(blogPost.feature_image, DEFAULT_OG_IMAGE);
   return generateSEO({
     title: `${blogPost.title} | Khaled Hesham | The Forge`,
     description: blogPost.excerpt,
@@ -97,6 +94,25 @@ export default async function SingleBlogPage({ params }: any) {
   const { slug } = await params;
   const blogPost = await fetchBlogPost(slug);
   if (!blogPost) notFound();
+
+  const url = siteUrl(`/blog/${slug}`);
+  const ogImage = resolveImageUrl(blogPost.feature_image, DEFAULT_OG_IMAGE);
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blogPost.title,
+    description: blogPost.excerpt,
+    image: ogImage,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    datePublished: blogPost.date?.raw || undefined,
+    dateModified: blogPost.updated_at || blogPost.date?.raw || undefined,
+    author: {
+      "@type": "Person",
+      name: "Khaled Hesham",
+      url: `${SITE_URL}/`,
+    },
+  };
 
   const mappedPost = {
     title: blogPost.title,
@@ -117,5 +133,13 @@ export default async function SingleBlogPage({ params }: any) {
     dateDiff: blogPost.date?.diff,
   };
 
-  return <SingleBlogClient blogPost={mappedPost} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <SingleBlogClient blogPost={mappedPost} />
+    </>
+  );
 }

@@ -1,7 +1,13 @@
 import Link from "next/link";
 import React from "react";
+import type { Metadata } from "next";
 import GridShape from "../../components/common/GridShape";
 import "../../globals.css";
+
+export const metadata: Metadata = {
+  title: "Admin Sign In | Khaled Hesham",
+  robots: "noindex, nofollow",
+};
 
 export default function AuthLayout({
   children,

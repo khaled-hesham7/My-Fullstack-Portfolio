@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/utils/seo";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -8,7 +9,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://khaled-the-forge.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Khaled Hesham | Backend Developer | The Forge",
   description:
     "Hi, I'm Khaled, a Backend Developer and Social Work student. Explore my projects and articles on PHP, Laravel, and more.",
@@ -25,9 +26,9 @@ export const metadata: Metadata = {
     title: "Khaled Hesham | Backend Developer | The Forge",
     description:
       "Hi, I'm Khaled, a Backend Developer and Social Work student. Explore my projects and articles on PHP, Laravel, and more.",
-    url: "https://khaled-the-forge.vercel.app/",
-    images: ["/og-image.jpg"],
-    siteName: "the Forge",
+    url: `${SITE_URL}/`,
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Khaled Hesham | The Forge" }],
+    siteName: "The Forge",
     type: "website",
   },
   twitter: {
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     title: "Khaled Hesham | Backend Developer | The Forge",
     description:
       "Hi, I'm Khaled, a Backend Developer and Social Work student. Explore my projects and articles on PHP, Laravel, and more.",
-    images: ["/og-image.jpg"],
+    images: [DEFAULT_OG_IMAGE],
   },
   icons: {
     icon: "/favicon.svg",

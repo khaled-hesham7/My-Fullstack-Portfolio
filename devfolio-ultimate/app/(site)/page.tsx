@@ -1,17 +1,17 @@
 import Blogs from "./components/Blogs";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
-import { generateSEO } from "@/utils/seo";
+import { generateSEO, siteUrl, DEFAULT_OG_IMAGE } from "@/utils/seo";
 import { getApiBaseUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const homePageUrl = "https://khaled-the-forge.vercel.app/";
+const homePageUrl = siteUrl("/");
 const homePageTitle = "Khaled Hesham | Backend Developer | The Forge";
 const homePageDescription =
   "Welcome to the portfolio of Khaled Hesham The Forge, a Backend Developer and Social Work Student. Explore my projects, blog posts, and skills in PHP, Laravel, and modern web development.";
-const homePageImage = "https://khaled-the-forge.vercel.app/og-image.jpg";
+const homePageImage = DEFAULT_OG_IMAGE;
 
 export const metadata = generateSEO({
   title: homePageTitle,
