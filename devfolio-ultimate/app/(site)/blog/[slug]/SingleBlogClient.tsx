@@ -17,7 +17,8 @@ import { useCopyToClipboard } from "react-use";
 import Image from "next/image";
 import { Blog } from "@/types";
 import { resolveImageUrl, getApiBaseUrl } from "@/lib/utils";
-import { FaTwitter, FaFacebook, FaLinkedin, FaLink, FaGlobe, FaLaptopCode, FaPenNib } from "react-icons/fa";
+import { FaGlobe, FaLaptopCode, FaPenNib } from "react-icons/fa";
+import ShareBar from "../../components/ShareBar";
 
 function mapBackendBlocksToFrontend(backendContent: any[]): any[] {
   if (!backendContent || !Array.isArray(backendContent)) return [];
@@ -119,8 +120,6 @@ const SingleBlogClient = ({ blogPost }: SingleBlogClientProps) => {
   const [likesCount, setLikesCount] = React.useState(blogPost.stats?.likes ?? 0);
   const [isLiked, setIsLiked] = React.useState(blogPost.stats?.liked ?? false);
   const [likeLoading, setLikeLoading] = React.useState(false);
-  const [copiedLink, setCopiedLink] = React.useState(false);
-  const [copyState, copyToClipboard] = useCopyToClipboard();
 
   // Reset/sync likes state when currentPost changes
   React.useEffect(() => {
@@ -153,36 +152,6 @@ const SingleBlogClient = ({ blogPost }: SingleBlogClientProps) => {
       }
     } finally {
       setLikeLoading(false);
-    }
-  };
-
-  const handleCopyLink = () => {
-    if (typeof window !== "undefined") {
-      copyToClipboard(window.location.href);
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2000);
-    }
-  };
-
-  const shareOnTwitter = () => {
-    if (typeof window !== "undefined") {
-      const url = encodeURIComponent(window.location.href);
-      const text = encodeURIComponent(currentPost.title);
-      window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, "_blank");
-    }
-  };
-
-  const shareOnFacebook = () => {
-    if (typeof window !== "undefined") {
-      const url = encodeURIComponent(window.location.href);
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, "_blank");
-    }
-  };
-
-  const shareOnLinkedIn = () => {
-    if (typeof window !== "undefined") {
-      const url = encodeURIComponent(window.location.href);
-      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, "_blank");
     }
   };
 
@@ -522,56 +491,7 @@ const SingleBlogClient = ({ blogPost }: SingleBlogClientProps) => {
             </div>
 
             {/* Social Share Badges Bar */}
-            <div className="flex flex-wrap items-center gap-2 mt-1">
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider mr-2 rtl:mr-0 rtl:ml-2">
-                {currentPost.lang === 'ar' ? 'مشاركة:' : 'Share:'}
-              </span>
-              
-              {/* Copy Link */}
-              <button
-                onClick={handleCopyLink}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white transition-all cursor-pointer active:scale-95"
-              >
-                {copiedLink ? (
-                  <>
-                    <CheckIcon className="h-3.5 w-3.5 text-green-500" />
-                    <span className="text-green-500 font-semibold">{currentPost.lang === 'ar' ? 'تم النسخ!' : 'Copied!'}</span>
-                  </>
-                ) : (
-                  <>
-                    <FaLink className="h-3 w-3" />
-                    <span>{currentPost.lang === 'ar' ? 'نسخ الرابط' : 'Copy Link'}</span>
-                  </>
-                )}
-              </button>
-
-              {/* Twitter */}
-              <button
-                onClick={shareOnTwitter}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white transition-all cursor-pointer active:scale-95"
-              >
-                <FaTwitter className="h-3 w-3 text-[#1DA1F2]" />
-                <span>Twitter</span>
-              </button>
-
-              {/* Facebook */}
-              <button
-                onClick={shareOnFacebook}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white transition-all cursor-pointer active:scale-95"
-              >
-                <FaFacebook className="h-3 w-3 text-[#1877F2]" />
-                <span>Facebook</span>
-              </button>
-
-              {/* LinkedIn */}
-              <button
-                onClick={shareOnLinkedIn}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white transition-all cursor-pointer active:scale-95"
-              >
-                <FaLinkedin className="h-3 w-3 text-[#0A66C2]" />
-                <span>LinkedIn</span>
-              </button>
-            </div>
+            <ShareBar title={currentPost.title} lang={currentPost.lang} />
           </div>
 
           {/* Blog Content */}

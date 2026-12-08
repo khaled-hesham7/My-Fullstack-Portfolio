@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt, FaArrowLeft, FaCalendarAlt, FaTag } from "react-icons/fa";
 import { resolveImageUrl } from "@/lib/utils";
 import { fadeInUp, fadeIn } from "@/utils/animations";
+import ShareBar from "../../components/ShareBar";
 
 interface Project {
   id: number;
@@ -118,6 +119,14 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                 </div>
               </motion.div>
             )}
+
+            {/* Share Project */}
+            <motion.div
+              className="pt-4 border-t border-slate-800/80"
+              {...fadeInUp}
+            >
+              <ShareBar title={project.title} />
+            </motion.div>
           </div>
 
           {/* Right — sidebar links */}
