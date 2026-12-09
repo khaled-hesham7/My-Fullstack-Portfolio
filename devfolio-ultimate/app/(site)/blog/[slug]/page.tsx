@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
   const url = siteUrl(`/blog/${slug}`);
   const ogImage = resolveImageUrl(blogPost.feature_image, DEFAULT_OG_IMAGE);
   return generateSEO({
-    title: `${blogPost.title} | Khaled Hesham | The Forge`,
+    title: `${blogPost.title} | Khaled Seif El-Nasr`,
     description: blogPost.excerpt,
     url,
     image: ogImage,
@@ -109,7 +109,7 @@ export default async function SingleBlogPage({ params }: any) {
     dateModified: blogPost.updated_at || blogPost.date?.raw || undefined,
     author: {
       "@type": "Person",
-      name: "Khaled Hesham",
+      name: "Khaled Seif El-Nasr",
       url: `${SITE_URL}/`,
     },
   };

@@ -29,7 +29,7 @@ export function generateSEO({
   url,
   image = DEFAULT_OG_IMAGE,
   keywords,
-  siteName = "Khaled Hesham | The Forge",
+  siteName = "Khaled Seif El-Nasr",
   type = "website",
   twitterHandle = "@Heshamdev",
   robots = "index, follow",

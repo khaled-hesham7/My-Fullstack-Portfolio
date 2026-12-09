@@ -4,7 +4,7 @@ import { generateSEO, siteUrl, DEFAULT_OG_IMAGE } from "@/utils/seo";
 import { getApiBaseUrl } from "@/lib/utils";
 
 const personalPageUrl = siteUrl("/blog/personal");
-const personalPageTitle = "Personal Notes & Reflections | Khaled Hesham";
+const personalPageTitle = "Personal Notes & Reflections | Khaled Seif El-Nasr";
 const personalPageDescription =
   "Personal journey, life thoughts, learnings, and experiences beyond code by Khaled Hesham.";
 const personalPageImage = DEFAULT_OG_IMAGE;

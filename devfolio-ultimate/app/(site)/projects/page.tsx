@@ -2,7 +2,7 @@ import ProjectsClientPage from "./ProjectsClientPage";
 import { generateSEO, siteUrl, DEFAULT_OG_IMAGE } from "@/utils/seo";
 const projectsPageUrl = siteUrl("/projects");
 const projectsPageTitle =
-  "Projects | Khaled Hesham | Backend Developer | The Forge";
+  "Projects | Khaled Seif El-Nasr | Software Engineer";
 const projectsPageDescription =
   "Explore the projects built by Khaled Hesham, showcasing skills in React, Next.js, TypeScript, and modern web development.";
 const projectsPageImage = DEFAULT_OG_IMAGE; // OG/Twitter image

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
     const url = siteUrl(`/projects/${id}`);
     const ogImage = resolveImageUrl(p.image_url, DEFAULT_OG_IMAGE);
     return {
-      title: `${p.title} | Projects | Khaled Hesham`,
+      title: `${p.title} | Projects | Khaled Seif El-Nasr`,
       description: p.description?.slice(0, 160) || "Project details",
       alternates: { canonical: url },
       openGraph: {
@@ -70,7 +70,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     url,
     author: {
       "@type": "Person",
-      name: "Khaled Hesham",
+      name: "Khaled Seif El-Nasr",
       url: `${SITE_URL}/`,
     },
   };

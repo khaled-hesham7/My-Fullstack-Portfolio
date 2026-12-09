@@ -13,18 +13,19 @@ const siteJsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "Khaled Hesham | The Forge",
+      name: "Khaled Seif El-Nasr",
+      alternateName: "The Forge",
       description:
-        "Portfolio, projects, and technical articles of Khaled Hesham, Backend Developer specializing in PHP & Laravel.",
+        "Portfolio, projects, and technical articles of Khaled Seif El-Nasr, Software Engineer specializing in PHP, Laravel, and modern web architecture.",
       inLanguage: "en",
     },
     {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
-      name: "Khaled Hesham",
+      name: "Khaled Seif El-Nasr",
       url: `${SITE_URL}/`,
       image: DEFAULT_OG_IMAGE,
-      jobTitle: "Backend Developer & Software Engineer",
+      jobTitle: "Software Engineer",
       sameAs: [
         "https://github.com/khaled-hesham7",
         "https://www.linkedin.com/in/khaled-hesham-031a08233/",

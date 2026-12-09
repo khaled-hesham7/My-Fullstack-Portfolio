@@ -5,9 +5,9 @@ import AboutClient from "./AboutClientPage";
 
 const aboutPageUrl = siteUrl("/about");
 const aboutPageTitle =
-  "About Khaled Hesham | Backend Developer | The Forge";
+  "About Khaled Seif El-Nasr | Software Engineer";
 const aboutPageDescription =
-  "Learn more about Khaled Hesham, a Backend Developer and Computer Science student. View my skills, experience, and academic background.";
+  "Learn more about Khaled Seif El-Nasr, a Software Engineer specializing in Backend Engineering (PHP/Laravel) and Quality Assurance. View skills, experience, and education.";
 const aboutPageImage = DEFAULT_OG_IMAGE;
 
 export const metadata = generateSEO({

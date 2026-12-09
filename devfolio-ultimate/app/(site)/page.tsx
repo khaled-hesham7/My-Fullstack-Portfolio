@@ -8,9 +8,9 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const homePageUrl = siteUrl("/");
-const homePageTitle = "Khaled Hesham | Backend Developer | The Forge";
+const homePageTitle = "Khaled Seif El-Nasr | Software Engineer | The Forge";
 const homePageDescription =
-  "Welcome to the portfolio of Khaled Hesham The Forge, a Backend Developer and Social Work Student. Explore my projects, blog posts, and skills in PHP, Laravel, and modern web development.";
+  "Portfolio of Khaled Seif El-Nasr, a Software Engineer specializing in PHP, Laravel, and scalable web applications. Explore my projects, technical articles, and skills.";
 const homePageImage = DEFAULT_OG_IMAGE;
 
 export const metadata = generateSEO({

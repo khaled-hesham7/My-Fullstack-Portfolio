@@ -4,7 +4,7 @@ import { generateSEO, siteUrl, DEFAULT_OG_IMAGE } from "@/utils/seo";
 import { getApiBaseUrl } from "@/lib/utils";
 
 const blogPageUrl = siteUrl("/blog");
-const blogPageTitle = "Blog Posts | Khaled Hesham | The Forge";
+const blogPageTitle = "Blog Posts | Khaled Seif El-Nasr | Software Engineer";
 const blogPageDescription =
   "Read the latest blog posts about web development, React, Next.js, and software engineering tips.";
 const blogPageImage = DEFAULT_OG_IMAGE;

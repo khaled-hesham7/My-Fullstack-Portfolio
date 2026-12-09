@@ -4,7 +4,7 @@ import { generateSEO, siteUrl, DEFAULT_OG_IMAGE } from "@/utils/seo";
 
 const contactPageUrl = siteUrl("/contact");
 const contactPageTitle =
-  "Contact | Khaled Hesham | Backend Developer | The Forge";
+  "Contact | Khaled Seif El-Nasr | Software Engineer";
 const contactPageDescription =
   "Get in touch with Khaled Hesham for collaborations, projects, or inquiries. Let's build something great together!";
 const contactPageImage = DEFAULT_OG_IMAGE;

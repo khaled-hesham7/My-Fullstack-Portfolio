@@ -10,34 +10,35 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Khaled Hesham | Backend Developer | The Forge",
+  title: "Khaled Seif El-Nasr | Software Engineer | The Forge",
   description:
-    "Hi, I'm Khaled, a Backend Developer and Social Work student. Explore my projects and articles on PHP, Laravel, and more.",
+  "Hi, I'm Khaled Seif El-Nasr, a Software Engineer specializing in PHP, Laravel, and scalable web applications. Explore my projects and technical articles.",
   keywords: [
+    "Khaled Seif El-Nasr",
     "Khaled Hesham",
+    "Software Engineer",
     "Backend Developer",
     "PHP",
     "Laravel",
-    "Computer Science",
     "portfolio",
-    "the Forge",
+    "The Forge",
   ],
   openGraph: {
-    title: "Khaled Hesham | Backend Developer | The Forge",
+    title: "Khaled Seif El-Nasr | Software Engineer | The Forge",
     description:
-      "Hi, I'm Khaled, a Backend Developer and Social Work student. Explore my projects and articles on PHP, Laravel, and more.",
+    "Hi, I'm Khaled Seif El-Nasr, a Software Engineer specializing in PHP, Laravel, and scalable web applications.",
     url: `${SITE_URL}/`,
-    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Khaled Hesham | The Forge" }],
-    siteName: "The Forge",
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Khaled Seif El-Nasr | Software Engineer" }],
+    siteName: "Khaled Seif El-Nasr",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     site: "@Heshamdev",
     creator: "@Heshamdev",
-    title: "Khaled Hesham | Backend Developer | The Forge",
+    title: "Khaled Seif El-Nasr | Software Engineer | The Forge",
     description:
-      "Hi, I'm Khaled, a Backend Developer and Social Work student. Explore my projects and articles on PHP, Laravel, and more.",
+    "Hi, I'm Khaled Seif El-Nasr, a Software Engineer specializing in PHP, Laravel, and scalable web applications.",
     images: [DEFAULT_OG_IMAGE],
   },
   icons: {
